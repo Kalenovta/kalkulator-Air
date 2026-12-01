@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Pemantauan Penggunaan Air Sekolah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header>
+  <div class="header-isi">
+    <a class="brand" href="#" aria-label="RaihanWater">
+      <svg class="logo-tetes" viewBox="0 0 48 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="gradTetes" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e0fbff"/>
+            <stop offset="55%" stop-color="#5fd3ea"/>
+            <stop offset="100%" stop-color="#1b8fb0"/>
+          </linearGradient>
+        </defs>
+        <path d="M24 2 C24 2 4 26 4 38 a20 20 0 0 0 40 0 C44 26 24 2 24 2 Z" fill="url(#gradTetes)"/>
+        <path d="M14 38 a10 10 0 0 0 8 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+        <ellipse cx="17" cy="30" rx="3" ry="6" fill="#fff" opacity=".35" transform="rotate(20 17 30)"/>
+      </svg>
+      <span class="brand-teks">RAIHAN<span>WATER</span></span>
+    </a>
+
+    <div class="judul">
+      <span class="lencana">Smart School Water Monitor</span>
+      <h1>Pemantauan Penggunaan Air Sekolah</h1>
+      <p>Aplikasi sederhana untuk menghitung dan memantau penggunaan air fasilitas sekolah.</p>
+    </div>
+  </div>
+
+  <svg class="gelombang" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#f1f5f9" d="M0,40 C240,80 480,0 720,40 C960,80 1200,10 1440,40 L1440,80 L0,80 Z"/>
+  </svg>
+</header>
+
+
+  <main>
+    <section class="ringkasan">
+      <div class="kartu"><h3>Total Penggunaan per Hari</h3><p><strong id="totalHarian">0</strong> liter</p></div>
+      <div class="kartu"><h3>Total Penggunaan per Bulan</h3><p><strong id="totalBulanan">0</strong> m³</p></div>
+      <div class="kartu"><h3>Jumlah Fasilitas</h3><p><strong id="jumlahFasilitas">0</strong> fasilitas</p></div>
+      <div class="kartu"><h3>Perlu Diperiksa</h3><p><strong id="jumlahPeringatan">0</strong> fasilitas</p></div>
+    </section>
+
+    <section class="bagian">
+      <h2>1. Data Fasilitas Sekolah</h2>
+      <p class="catatan">Data contoh di bawah perlu diganti dengan hasil pengukuran langsung di sekolah.</p>
+      <form id="formFasilitas">
+        <div class="form-grid">
+          <label>Nama fasilitas<input id="nama" required placeholder="Contoh: Keran toilet"></label>
+          <label>Kategori
+            <select id="kategori">
+              <option>Toilet</option><option>Kantin</option><option>Taman</option><option>Laboratorium</option><option>Lainnya</option>
+            </select>
+          </label>
+          <label>Debit Q (liter/menit)<input id="debit" type="number" min="0.01" step="any" required></label>
+          <label>Durasi t (menit)<input id="durasi" type="number" min="0.01" step="any" required></label>
+          <label>Frekuensi f (kali/hari)<input id="frekuensi" type="number" min="0.01" step="any" required></label>
+          <label>Jumlah pengguna n (orang)<input id="pengguna" type="number" min="0.01" step="any" required></label>
+        </div>
+        <button type="submit">Tambah Fasilitas</button>
+      </form>
+
+      <div class="filter">
+        <input id="pencarian" placeholder="Cari nama fasilitas...">
+        <select id="filterKategori">
+          <option value="Semua">Semua kategori</option><option>Toilet</option><option>Kantin</option><option>Taman</option><option>Laboratorium</option><option>Lainnya</option>
+        </select>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Nama</th><th>Kategori</th><th>Debit Q</th><th>Durasi t</th><th>Frekuensi f</th><th>Pengguna n</th><th>Volume/hari</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="tabelFasilitas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <h2>2. Simulasi What-If</h2>
+      <p>Ubah durasi penggunaan untuk melihat perubahan volume air.</p>
+      <label for="pilihFasilitas">Pilih fasilitas</label>
+      <select id="pilihFasilitas"></select>
+      <label for="sliderDurasi">Durasi baru: <strong id="nilaiDurasi">2</strong> menit</label>
+      <input id="sliderDurasi" type="range" min="1" max="30" step="any" value="2">
+      <div class="hasil-simulasi">
+        <p>Volume baru: <strong id="volumeBaru">0</strong> liter/hari</p>
+        <p>Perubahan: <strong id="perubahan">0%</strong></p>
+      </div>
+    </section>
+
+    <section class="bagian">
+      <h2>3. Analisis dan Rekomendasi</h2>
+      <p id="rekomendasi">Belum ada data untuk dianalisis.</p>
+      <h3>Perbandingan penggunaan air</h3>
+      <div id="grafik" class="grafik"></div>
+      <p id="persamaan" class="catatan">Persamaan linear akan ditampilkan di sini.</p>
+    </section>
+  </main>
+
+  <footer>
+  <div class="footer-isi">
+    <h2>💧 Tips Berhemat Air</h2>
+    <div class="tips-grid">
+      <div class="tip"><span>🪥</span><p>Matikan keran saat menyikat gigi, mencuci tangan dengan sabun, atau menggosok peralatan.</p></div>
+      <div class="tip"><span>🔧</span><p>Segera perbaiki keran dan pipa yang bocor. Tetesan kecil yang dibiarkan bisa membuang banyak air.</p></div>
+      <div class="tip"><span>🚽</span><p>Pastikan kloset tidak bocor dan gunakan air secukupnya saat menyiram.</p></div>
+      <div class="tip"><span>🌱</span><p>Siram taman pada pagi atau sore hari agar air tidak cepat menguap.</p></div>
+      <div class="tip"><span>🌧️</span><p>Tampung air hujan untuk menyiram tanaman atau membersihkan halaman.</p></div>
+      <div class="tip"><span>📢</span><p>Ajak teman dan guru ikut menjaga air, dan laporkan fasilitas yang boros atau rusak.</p></div>
+    </div>
+  </div>
+  <div class="footer-bawah">
+    Aplikasi Pemantauan Air Sekolah | HTML, CSS, dan JavaScript | Tanpa database
+  </div>
+</footer>
+  <script src="app.js"></script>
+</body>
+</html>
